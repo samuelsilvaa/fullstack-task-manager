@@ -34,6 +34,7 @@ nodejs-estudos/
 - [x] Autorização: cada usuário acessa só os próprios dados (403 e 404).
 - [x] Refresh token (parte 1): tabela e cookie HttpOnly no login
 - [x] Refresh token (parte 2): rotação, detecção de reuso e logout
+- [x] Refresh token (parte 3): access token em memória e renovação automática no front
 
 ### Front-end (`02-front-usuarios`)
 
