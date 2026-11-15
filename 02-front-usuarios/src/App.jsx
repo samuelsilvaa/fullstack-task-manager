@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, apagarToken, lerToken } from './api.js'
+import { api, apagarToken, restaurarSessao } from './api.js'
 import Auth from './Auth.jsx'
 import Tarefas from './Tarefas.jsx'
 
@@ -8,24 +8,27 @@ function App() {
   const [carregando, setCarregando] = useState(true)
   const [aviso, setAviso] = useState('')
 
+  // Tenta restaurar a sessão usando o cookie HttpOnly ao abrir ou atualizar a página
   useEffect(() => {
-    async function verificarSessao() {
-      const token = lerToken()
 
-      if (!token) {
-        setCarregando(false)
-        return
-      }
+    // Remove tokens antigos caso o usuário tenha usado a versão anterior (baseada em localStorage)
+    localStorage.removeItem('token')
+
+    async function verificarSessao() {
 
       try {
-        const resposta = await api('/usuarios/me')
+        const ok = await restaurarSessao()
 
-        if (resposta.ok) {
-          const dados = await resposta.json()
-          setUsuario(dados)
+        if (ok) {
+          const resposta = await api('/usuarios/me')
+
+          if (resposta.ok) {
+            setUsuario(await resposta.json())
+          }
         }
       } catch {
         // API fora do ar
+        // Ignora falhas de rede na inicialização para permitir que a tela de login seja exibida
       } finally {
         setCarregando(false)
       }
@@ -34,6 +37,7 @@ function App() {
     verificarSessao()
   }, [])
 
+  // Escuta o evento global disparado pelo api.js quando o refresh token também expira
   useEffect(() => {
     const tratar = () => {
       setUsuario(null)
@@ -47,7 +51,15 @@ function App() {
     }
   }, [])
 
-  function sair() { // quando sair apaga tudo
+  async function sair() { // quando sair apaga tudo
+    try {
+      // invalida o cookie de sessão no servidor
+      await api('/auth/logout', { metodo: 'POST' })
+
+    } catch {
+       // continua o logout localmente mesmo se a API estiver indisponivel
+    }
+
     apagarToken()
     setUsuario(null)
     setAviso('')
@@ -57,6 +69,7 @@ function App() {
     return <p>Carregando...</p>
   }
 
+  // Redireciona para autenticação caso não haja usuário logado
   if (!usuario) {
     return (
       <>
@@ -68,7 +81,10 @@ function App() {
 
   return ( //parte principal quando o login é bem sucedido
     <div>
+      
       <Tarefas/>
+
+      <button onClick={sair}>Sair</button>
     </div>
   )
 }

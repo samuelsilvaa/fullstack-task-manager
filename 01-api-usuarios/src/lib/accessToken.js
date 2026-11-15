@@ -9,7 +9,7 @@ export const gerarAccessToken = (usuarioId) => {
     return jwt.sign(
         { sub: usuarioId.toString()},
         process.env.JWT_SECRET,
-        { expiresIn: '1h' }
+        { expiresIn: '15m' }
     )
 
 }
