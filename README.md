@@ -2,6 +2,9 @@
 
 Repositório dedicado ao registro do meu aprendizado em **Node.js** e **React**, focado no desenvolvimento de APIs RESTful, integração com banco de dados usando o **Prisma ORM** e consumo da API por um front-end.
 
+![Diagrama Entidade-Relacionamento](./docs/der.png)
+
+
 ## 📁 Estrutura
 
 ```text
@@ -45,7 +48,7 @@ nodejs-estudos/
 - [x] Painel de tarefas por usuário, em um componente próprio que recebe props
 - [x] Mensagens de erro na tela, de acordo com o status da resposta (`400`, `401`, `409`, `429`, API fora do ar)
 - [x] URL da API em variável de ambiente (`VITE_API_URL`)
-- [x] Login, cadastro e logout no React (token no `localStorage`)
+- [x] Login, cadastro e logout no React
 - [x] Persistência da sessão após recarregar a página
 - [x] Verificação da sessão com `GET /usuarios/me`
 - [x] Logout removendo o token do `localStorage`
@@ -55,7 +58,6 @@ nodejs-estudos/
 ### Próximos passos
 
 - [x] Autenticação (hash de senha, JWT e rotas protegidas)
-- [ ] Refazer o projeto em TypeScript
 
 ## 🛣️ Rotas da API
 
@@ -94,7 +96,7 @@ nodejs-estudos/
 1. Clone o repositório e entre na pasta da API:
 
 ```bash
-git clone https://github.com/samuelsilvaa/nodejs-estudos.git
+git clone https://github.com/samuelsilvaa/fullstack-task-manager.git
 cd nodejs-estudos/01-api-usuarios
 ```
 
